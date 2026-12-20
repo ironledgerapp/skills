@@ -9,7 +9,9 @@ IronLedger exports a lifter's history in two forms. Both work without any connec
 
 ## The files
 
-**History CSV.** In the app, open the History tab, tap CSV, choose a range and tap Export. The same CSV is also under Profile, then Account, then Export everything. It has one row per set, with these columns:
+**History CSV.** In the app, open the History tab, tap CSV, choose a range and tap Export. The same CSV is also under Profile, then Account, then Export everything. If the lifter has set Start History From (Profile, then Training), the History CSV leaves out everything before that date. Before app version 1.12.1, Export everything does too; from 1.12.1 it always holds the full log. Ask about it if the history looks short.
+
+The CSV has one row per set, with these columns:
 
 | Column | Meaning |
 |---|---|
@@ -19,10 +21,10 @@ IronLedger exports a lifter's history in two forms. Both work without any connec
 | Session | The session's day number in the program |
 | Exercise | Exercise name; blank on a skipped session's row |
 | Set | Set number |
-| Target Weight, Target Reps, Target RPE, Target RIR | What was prescribed or recommended |
-| Actual Weight, Actual Reps, Actual RPE, Actual RIR | What was logged |
+| Target Weight, Target Reps, Target RPE, Target RIR | What was prescribed or recommended. Blank for imported programs, so compare those with the program file |
+| Actual Weight, Actual Reps, Actual RPE, Actual RIR | What was logged. See the note on effort below |
 | Completed | `yes` or `no`. Only completed sets count |
-| Completion Source | How the set was logged, for example accepted from the target or typed by hand; `skipped` marks a skipped session |
+| Completion Source | How the set was marked done: `checkbox` (ticked), `bulk_mark_complete` (several at once), `edit` (marked done later, while editing the saved session) or blank. `skipped` marks a skipped session. It doesn't say whether the numbers were typed or filled in from the plan |
 | Volume | Weight × reps, for completed sets only |
 | Weight Unit | The app's unit when the file was exported |
 | Set Notes, Session Notes | Free text |
@@ -30,7 +32,8 @@ IronLedger exports a lifter's history in two forms. Both work without any connec
 **JSON backup.** Under Profile, then Account, tap Export everything and choose Everything as JSON. It is an object with:
 - `schemaVersion`, `app`, `appVersion` and `exportedAt`;
 - `sessions`, the full session records;
-- `programs`, `personalRecords`, `customExercises` and `settings`.
+- `programs`, `personalRecords`, `customExercises` and `settings`;
+- `dailyRecords`, from app version 1.12.1: one entry per day with the readiness check-in (`checkIn`) and the sleep (minutes), body weight (always kg) and calorie intake (kcal) the lifter typed in. Readings from Apple Health are never in it. An older file doesn't have this key.
 
 The app can't import this backup; it's for reading and safekeeping.
 
@@ -40,6 +43,7 @@ The app can't import this backup; it's for reading and safekeeping.
 - **Units:** use the lifter's unit. `Weight Unit` is the setting at export time. If they changed units, older sets may be in the other unit; JSON sets logged from app v1.9.1 on carry their own unit.
 - **Estimated one-rep max:** IronLedger uses Epley, weight × (1 + reps ÷ 30), and a single counts as itself. Use the same formula so your numbers match the app's, and treat estimates from more than 10 reps as unreliable. The IronLedger MCP tool `one_rep_max` does this calculation.
 - **Effort:** RPE is read as reps in reserve, so RPE 8 means about 2 reps left. Sets logged without RPE or RIR carry no effort information. Say so; don't guess.
+- **Effort logged before app version 1.12.1 may not be the lifter's own.** Ticking a set used to copy a single-number RPE or RIR target into an empty effort cell, and the export can't show which values were copied. If every set sits exactly on the program's target, ask whether they typed it. Until you know, don't read it as effort or estimate a max from it. From 1.12.1 a tick never fills in effort, so more blank cells after that update don't mean the lifter changed anything.
 
 ## What a review covers
 

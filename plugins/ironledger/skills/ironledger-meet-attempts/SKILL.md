@@ -10,7 +10,7 @@ Attempt selection is a judgement call. Coaches and studies publish ranges, not a
 ## 1. Ask first
 
 - **Federation and unit.** Attempt rules differ between federations; this skill quotes the IPF and USAPL rulebooks. For any other federation, ask the lifter to check its current rulebook. Ask whether the meet runs in kilograms or pounds.
-- **Recent training for each lift:** their heaviest recent sets with weight, reps and RPE if they logged it, and which of those met competition standard (depth, pause, lockout). Also their tested one-rep max, if they have one, and their best competition lift. An IronLedger History CSV export has the weights, reps and RPE (read it the way the `ironledger-training-review` skill describes), but not whether a lift met competition standard. Ask.
+- **Recent training for each lift:** their heaviest recent sets with weight, reps and RPE if they logged it, and which of those met competition standard (depth, pause, lockout). Also their tested one-rep max, if they have one, and their best competition lift. An IronLedger History CSV export has the weights, reps and RPE (read it the way the `ironledger-training-review` skill describes, including its note on effort logged before app version 1.12.1), but not whether a lift met competition standard. Ask.
 - **Experience:** first meet, or how many before.
 - **Goal:** a total, a qualifying total, a placing, or a personal record on one lift.
 - **For scores:** sex, expected bodyweight, and classic (raw) or equipped.
@@ -72,7 +72,7 @@ The tools are on the free IronLedger MCP server (`https://www.ironledger.app/mcp
 2. **Apply that source's ranges.** Round each attempt to a legal weight: a multiple of 2.5 kg, or 5 lb in a USAPL meet run in pounds.
 3. **Check the plan:** each attempt at least one legal step over the one before, each jump no bigger than the jump before it, and light, medium and heavy options for the second and third.
 4. **Plates:** call `plate_loading` with `collars` true. For a kilogram meet, use `unit` kg, `bar` 20 and `collarWeight` 2.5. For a USAPL local meet in pounds, use `unit` lb, `bar` 45 and `collarWeight` 5.
-5. **Warm-ups to the opener:** call `warmup_sets` with the opener as `workingWeight`. That is the ramp the IronLedger app suggests in training. If the lifter has a warm-up they already use, keep theirs.
+5. **Warm-ups to the opener:** call `warmup_sets` with the opener as `workingWeight`. If the lifter has a warm-up they already use, keep theirs.
 6. **Scores:** call `powerlifting_score` with the total of each plan (light, medium and heavy), bodyweight, sex and equipment, for DOTS and IPF GL. A lifter chasing a placing or a qualifying total can see what each third deadlift does to the result.
 
 ## 5. Hand it over

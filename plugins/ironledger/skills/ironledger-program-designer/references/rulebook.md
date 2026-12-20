@@ -71,7 +71,7 @@ When the lifter mentions any of these, stop the program work, quote their words 
 
 ## F. Output and format hygiene
 
-- **F-3** [H] Rep ranges use an ASCII hyphen (`10-12`) in a text-typed cell, so they can't become dates. Never write "10 to 12" or an en-dash range: IronLedger logs the first number of those. The import file follows IL-9
+- **F-3** [H] Rep ranges use an ASCII hyphen (`10-12`) in a text-typed cell, so they can't become dates. Never write "10 to 12" or an en-dash range: a tick logs the first number of "10 to 12", and of an en-dash range before app v1.12.1. The import file follows IL-9
 - **F-4** [H] Barbell work states its rest with the IL-14 tokens: `Rest 2 min` on bar and warm-up sets, and work-set rest per L-16. Accessory rest left unstated means IronLedger's 90 s default, which meets P-18
 - **F-5** [H] Every barbell load is plate-loadable: a multiple of the L-4 step. A warm-up that would fall below the empty bar is the bar (`20` in the import). A work set below 20 kg is flagged to the lifter with a dumbbell or technique-bar option. Reject any 5/3/1 wave whose loads don't rise. Consecutive sets at the same load are allowed only for FSL, BBB, back-down and fixed-load accessory sets
 - **F-6** [H] Build every program from a clean template. Never carry a previous lifter's code, name, email or numbers into a new file

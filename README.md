@@ -4,7 +4,7 @@ Free Agent Skills for strength training from [IronLedger](https://www.ironledger
 
 | Skill | What it does |
 |---|---|
-| `ironledger-strength-calculators` | One-rep max, RPE loads, plates per side, warm-up sets, and DOTS, IPF GL and Wilks scores, using IronLedger's calculators |
+| `ironledger-strength-calculators` | One-rep max, RPE loads, plates per side, warm-up sets, a 5/3/1 cycle, DOTS, IPF GL and Wilks scores, and strength standards, using IronLedger's calculators |
 | `ironledger-program-designer` | Designs a complete training block from the lifter's goal, experience, schedule, equipment and recent sets: evidence-based rules, tested templates (5/3/1 variants, meet prep, hypertrophy, general and injury-aware, rugby, ADF preparation) and every load worked out by script, written as an IronLedger import file and checked |
 | `ironledger-program-writer` | Writes a program the lifter already has as a file the IronLedger app imports, then checks it with the app's own import rules before handing it over |
 | `ironledger-training-review` | Reviews training from IronLedger's own exports (History CSV or JSON backup): progress on each lift, records, volume and consistency |
@@ -45,7 +45,7 @@ They can't read or change anyone's IronLedger account. The MCP server only calcu
 
 ## Program files
 
-The program writer follows the IronLedger program file format, documented with a free checker at https://www.ironledger.app/tools/program-file-checker. Ready-made program files for Texas Method, GZCLP and nSuns 5/3/1 LP, built from your own numbers, are at https://www.ironledger.app/programs.
+The program writer follows the IronLedger program file format, documented with a free checker at https://www.ironledger.app/tools/program-file-checker. Put rest times in Notes: the app drops a Rest column. Ready-made program files for Texas Method, GZCLP and nSuns 5/3/1 LP, built from your own numbers, are at https://www.ironledger.app/programs.
 
 ## Sources
 

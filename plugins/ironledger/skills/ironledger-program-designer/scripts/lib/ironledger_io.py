@@ -50,7 +50,7 @@ SEP = " · "                          # IL-14: the parser's own separator (progr
 
 CLIENT_CHOSEN = ("accessory", "accessory_amrap")   # IL-11: the only rows whose Load may be blank
 PERCENT_ROLES = ("main", "supplemental", "backdown")  # IL-30: non-AMRAP percentage rows
-PERCENT_RIR = "3-5"                  # IL-30 default cap, a range the logger won't auto-write
+PERCENT_RIR = "3-5"                  # IL-30 default cap, a range: no app version writes one on tick
 AMRAP_RIR = "1-2"                    # IL-30: the 5/3/1 AMRAP row
 LAST_SET_RIR = "0-1"                 # IL-30, A-3: an accessory AMRAP Last Set row
 UNIT_TOKENS = ("Reps in seconds", "Reps in metres")  # IL-28, IL-14 segment 8
@@ -438,7 +438,7 @@ def _f3_problem(reps) -> Optional[str]:
     if not isinstance(reps, str):
         return f"Reps is a number or date cell ({reps!r}), so a range can become a date"
     if "–" in reps or "—" in reps or "−" in reps:
-        return f"Reps {reps!r} uses a dash that isn't an ASCII hyphen; IronLedger logs its first number"
+        return f"Reps {reps!r} uses a dash that isn't an ASCII hyphen; before v1.12.1 IronLedger logs its first number"
     if re.search(r"\bto\b", reps, re.I):
         return f"Reps {reps!r} writes a range with 'to'; IronLedger logs its first number"
     return None
@@ -628,8 +628,8 @@ def _cell_checks(rows: list[list], plan: list[_Entry], f: "_Found", errors=()) -
 
         # IL-30: percentage rows carry an RIR range; AMRAP rows are single sets at their fixed RIR
         if role in PERCENT_ROLES and isinstance(rir, str) and not re.fullmatch(r"\d+-\d+", rir.strip()):
-            f.fail("IL-30", f"RIR {rir!r} on a {role} row: a single number is auto-written on tick, "
-                            f"so write a range (default {PERCENT_RIR})", at(RIR))
+            f.fail("IL-30", f"RIR {rir!r} on a {role} row: before v1.12.1 a tick logs a single "
+                            f"number as effort, so write a range (default {PERCENT_RIR})", at(RIR))
         if role in ("main_amrap", "accessory_amrap"):
             want = AMRAP_RIR if role == "main_amrap" else LAST_SET_RIR
             if sets != 1 or not (isinstance(reps, str) and re.fullmatch(r"[1-9]\d*\+", reps)) or rir != want:

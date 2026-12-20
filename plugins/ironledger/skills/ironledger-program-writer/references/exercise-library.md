@@ -1,6 +1,6 @@
 # IronLedger exercise library
 
-The exercise names in the IronLedger app's library (app v1.10.1). Use these exact names in a program file and they import silently; the match ignores case and punctuation, so "pull up" and "Pull Up" are the same.
+The exercise names in the IronLedger app's library (the same list in app v1.10.1, v1.10.2 and v1.12.1). Use these exact names in a program file and they import silently; the match ignores case and punctuation, so "pull up" and "Pull Up" are the same.
 
 A name that is close to one of these (for example "Barbell Rows" for Barbell Row) makes the app ask "Did you mean ...?" on import. A name that is not close to any of them imports as a new custom exercise with no history.
 

@@ -152,7 +152,7 @@ def _rir_bounds(rir: str) -> tuple[int, int, bool]:
 
 def _rir_text(lo: int, hi: int, was_range: bool) -> str:
     if was_range and hi == lo:
-        hi = lo + 1   # a range stays a range, so the logger never auto-writes it (IL-30)
+        hi = lo + 1   # a range stays a range, so no app version logs it on tick (IL-30)
     return str(lo) if hi == lo else f"{lo}-{hi}"
 
 
